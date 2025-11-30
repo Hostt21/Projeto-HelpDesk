@@ -1,0 +1,72 @@
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #020202 0%, #f0590d 100%);
+}
+
+.login-card {
+  background-color: #ffffff;
+  padding: 40px 50px;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  width: 380px;
+}
+
+.custom-icon-color {
+  color: #ff9100;
+}
+
+.logo {
+  width: 70px;
+  margin-bottom: 20px;
+  filter: brightness(110%);
+}
+
+.title {
+  font-size: 40px;
+  font-weight: bold;
+  color: #f0590d;
+  margin: 0;
+}
+
+.subtitle {
+  color: #f0590d;
+  margin-bottom: 30px;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+/* Botão personalizado */
+.login-btn {
+  width: 100%;
+  background: linear-gradient(to right, #ff9800, #ff6700);
+  color: #fff;
+  font-weight: bold;
+  border-radius: 6px;
+  padding: 10px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  transition: ease-in-out 1s;
+}
+
+.login-btn:hover {
+  color: #f0590d;
+  border: 1px solid #f0590d;
+  background: #fff;
+  transform: scale(3px, 3px);
+
+  .arrow_icon {
+    transition: ease-in-out 1s;
+    transform: translateY(-2px) translateX(2px);
+  }
+}

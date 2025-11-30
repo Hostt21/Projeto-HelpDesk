@@ -1,0 +1,86 @@
+<div class="home-container">
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div class="welcome-section">
+            <h1>{{ getSaudacao() }}, {{ nomeUsuario }}! 👋</h1>
+            <p>Central de Gerenciamento de Chamados</p>
+        </div>
+        <div class="header-actions">
+            <div class="current-time">
+                <mat-icon>access_time</mat-icon>
+                <span>{{ dataAtual | date:'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Carregando chamados...</p>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div *ngIf="!isLoading" class="dashboard-content">
+        <!-- Ações Rápidas -->
+        <div class="quick-actions-section">
+            <h2>Ações Rápidas</h2>
+            <div class="actions-grid">
+                <!-- Card Novo Chamado -->
+                <div class="action-card primary-card" (click)="navegarPara('chamados/create')">
+                    <div class="card-icon">
+                        <mat-icon>add_task</mat-icon>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Novo Chamado</h3>
+                        <p class="card-description">Crie um novo chamado de suporte</p>
+                    </div>
+                    <div class="card-arrow">
+                        <mat-icon>arrow_forward</mat-icon>
+                    </div>
+                </div>
+
+                <!-- Card Novo Técnico -->
+                <div class="action-card accent-card" (click)="navegarPara('tecnicos/create')">
+                    <div class="card-icon">
+                        <mat-icon>person_add</mat-icon>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Novo Técnico</h3>
+                        <p class="card-description">Cadastre um novo técnico</p>
+                    </div>
+                    <div class="card-arrow">
+                        <mat-icon>arrow_forward</mat-icon>
+                    </div>
+                </div>
+
+                <!-- Card Novo Cliente -->
+                <div class="action-card accent-card" (click)="navegarPara('clientes/create')">
+                    <div class="card-icon">
+                        <mat-icon>person_add</mat-icon>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Novo Cliente</h3>
+                        <p class="card-description">Cadastre um novo cliente</p>
+                    </div>
+                    <div class="card-arrow">
+                        <mat-icon>arrow_forward</mat-icon>
+                    </div>
+                </div>
+
+                <!-- Card Todos os Chamados -->
+                <div class="action-card secondary-card" (click)="navegarPara('chamados')">
+                    <div class="card-icon">
+                        <mat-icon>list_alt</mat-icon>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Todos os Chamados</h3>
+                        <p class="card-description">Visualize todos os chamados do sistema</p>
+                    </div>
+                    <div class="card-arrow">
+                        <mat-icon>arrow_forward</mat-icon>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

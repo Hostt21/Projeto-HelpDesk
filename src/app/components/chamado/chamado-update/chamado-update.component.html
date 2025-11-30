@@ -1,0 +1,117 @@
+<div class="container">
+    <div class="header">
+        <button mat-stroked-button color="warn" (click)="onCancel()">
+            <mat-icon>arrow_back</mat-icon>
+            Voltar
+        </button>
+    </div>
+
+    <mat-card class="form-card">
+        <mat-card-content>
+            <form class="form">
+                <h1>Editar Chamado</h1>
+                <!-- Informações do Chamado -->
+                <div class="info-section">
+                    <h3>Informações do Chamado</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <strong>Data Abertura:</strong> {{formatarData(chamado.dataAbertura)}}
+                        </div>
+                        <div class="info-item" *ngIf="chamado.dataFechamento">
+                            <strong>Data Fechamento:</strong> {{formatarData(chamado.dataFechamento)}}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Título -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Título *</mat-label>
+                    <input matInput [(ngModel)]="chamado.titulo" name="titulo" [formControl]="titulo" required>
+                    <mat-icon matSuffix>title</mat-icon>
+                    <mat-error *ngIf="titulo.invalid && titulo.touched">
+                        <span *ngIf="titulo.errors?.required">Título é obrigatório</span>
+                        <span *ngIf="titulo.errors?.minlength">Título deve ter no mínimo 3 caracteres</span>
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Observações -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Observações *</mat-label>
+                    <textarea matInput [(ngModel)]="chamado.observacoes" name="observacoes" [formControl]="observacoes"
+                        rows="4" required></textarea>
+                    <mat-icon matSuffix>description</mat-icon>
+                    <mat-error *ngIf="observacoes.invalid && observacoes.touched">
+                        <span *ngIf="observacoes.errors?.required">Observações são obrigatórias</span>
+                        <span *ngIf="observacoes.errors?.minlength">Observações devem ter no mínimo 10 caracteres</span>
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Cliente -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Cliente *</mat-label>
+                    <mat-select [(ngModel)]="chamado.cliente" name="cliente" [formControl]="cliente" required>
+                        <mat-option *ngFor="let cliente of clientes" [value]="cliente.id">
+                            {{cliente.nome}} - {{cliente.cpf}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="cliente.invalid && cliente.touched">
+                        Cliente é obrigatório
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Técnico -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Técnico *</mat-label>
+                    <mat-select [(ngModel)]="chamado.tecnico" name="tecnico" [formControl]="tecnico" required>
+                        <mat-option *ngFor="let tecnico of tecnicos" [value]="tecnico.id">
+                            {{tecnico.nome}} - {{tecnico.cpf}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="tecnico.invalid && tecnico.touched">
+                        Técnico é obrigatório
+                    </mat-error>
+                </mat-form-field>
+
+                <div class="row">
+                    <!-- Prioridade -->
+                    <mat-form-field appearance="outline" class="half-width">
+                        <mat-label>Prioridade *</mat-label>
+                        <mat-select [(ngModel)]="chamado.prioridade" name="prioridade" [formControl]="prioridade"
+                            required>
+                            <mat-option [value]="Prioridade.BAIXA">Baixa</mat-option>
+                            <mat-option [value]="Prioridade.MEDIA">Média</mat-option>
+                            <mat-option [value]="Prioridade.ALTA">Alta</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="prioridade.invalid && prioridade.touched">
+                            Prioridade é obrigatória
+                        </mat-error>
+                    </mat-form-field>
+
+                    <!-- Status -->
+                    <mat-form-field appearance="outline" class="half-width">
+                        <mat-label>Status *</mat-label>
+                        <mat-select [(ngModel)]="chamado.status" name="status" [formControl]="status" required>
+                            <mat-option [value]="Status.ABERTO">Aberto</mat-option>
+                            <mat-option [value]="Status.ANDAMENTO">Em Andamento</mat-option>
+                            <mat-option [value]="Status.ENCERRADO">Encerrado</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="status.invalid && status.touched">
+                            Status é obrigatório
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+            </form>
+        </mat-card-content>
+
+        <mat-card-actions class="button-group">
+            <button mat-stroked-button color="warn" type="button" (click)="onCancel()">
+                Cancelar
+            </button>
+            <button mat-raised-button color="primary" type="button" (click)="update()" [disabled]="!validaCampos()">
+                <mat-icon>save</mat-icon>
+                Atualizar
+            </button>
+        </mat-card-actions>
+    </mat-card>
+</div>

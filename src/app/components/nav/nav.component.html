@@ -1,0 +1,77 @@
+<mat-drawer-container class="nav-container" autosize>
+    <!-- Sidebar (Drawer) -->
+    <mat-drawer #drawer mode="over" position="start" class="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/Simbolo-Uni-Padrao.png" alt="Logo" class="sidebar-logo">
+            <div class="user-section">
+                <div class="user-details">
+                    <div class="user-name">{{ userName }}</div>
+                    <div class="user-email">{{ userEmail }}</div>
+                </div>
+            </div>
+        </div>
+
+        <mat-nav-list>
+            <!-- Home -->
+            <mat-list-item routerLink="/home" routerLinkActive="active-route" (click)="drawer.close()" class="nav-item">
+                <mat-icon matListItemIcon>home</mat-icon>
+                <span matListItemTitle>Home</span>
+            </mat-list-item>
+
+            <!-- Técnicos -->
+            <mat-list-item routerLink="/tecnicos" routerLinkActive="active-route" (click)="drawer.close()"
+                class="nav-item">
+                <mat-icon matListItemIcon>engineering</mat-icon>
+                <span matListItemTitle>Técnicos</span>
+            </mat-list-item>
+
+            <!-- Clientes -->
+            <mat-list-item routerLink="/clientes" routerLinkActive="active-route" (click)="drawer.close()"
+                class="nav-item">
+                <mat-icon matListItemIcon>groups</mat-icon>
+                <span matListItemTitle>Clientes</span>
+            </mat-list-item>
+
+            <!-- Chamados -->
+            <mat-list-item routerLink="/chamados" routerLinkActive="active-route" (click)="drawer.close()"
+                class="nav-item">
+                <mat-icon matListItemIcon>support_agent</mat-icon>
+                <span matListItemTitle>Chamados</span>
+                <span class="notification-badge" *ngIf="chamadosPendentes > 0">{{ chamadosPendentes }}</span>
+            </mat-list-item>
+
+            <!-- GitHub -->
+            <a href="https://github.com" target="_blank" class="external-link">
+                <mat-list-item (click)="drawer.close()" class="nav-item">
+                    <mat-icon matListItemIcon>code</mat-icon>
+                    <span matListItemTitle>GitHub</span>
+                </mat-list-item>
+            </a>
+
+            <!-- Logout -->
+            <mat-list-item (click)="logout($event)" class="nav-item logout-item">
+                <mat-icon matListItemIcon>logout</mat-icon>
+                <span matListItemTitle>Logout</span>
+            </mat-list-item>
+        </mat-nav-list>
+    </mat-drawer>
+
+    <!-- Conteúdo Principal -->
+    <mat-drawer-content class="main-content">
+        <!-- Header -->
+        <div class="main-header">
+            <button mat-icon-button class="menu-btn" (click)="drawer.toggle()">
+                <mat-icon>menu</mat-icon>
+            </button>
+
+            <div class="header-title" routerLink="/home">
+                <h2>Sistema HelpDesk</h2>
+            </div>
+        </div>
+
+        <!-- Conteúdo da Página -->
+        <div class="page-content">
+            <router-outlet></router-outlet>
+        </div>
+    </mat-drawer-content>
+</mat-drawer-container>

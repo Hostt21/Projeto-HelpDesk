@@ -1,0 +1,110 @@
+<div class="container">
+    <div class="header">
+        <button mat-stroked-button color="warn" (click)="onCancel()">
+            <mat-icon>arrow_back</mat-icon>
+            Voltar
+        </button>
+    </div>
+
+    <mat-card class="form-card">
+        <mat-card-content>
+            <!-- ← ADICIONE (ngSubmit) E REMOVA name DOS INPUTS -->
+            <form class="form" (ngSubmit)="create()">
+                <h1>Novo Chamado</h1>
+                <!-- Título -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Título *</mat-label>
+                    <!-- ← REMOVA name="titulo" -->
+                    <input matInput [(ngModel)]="chamado.titulo" [formControl]="titulo" required>
+                    <mat-icon matSuffix>title</mat-icon>
+                    <mat-error *ngIf="titulo.invalid && titulo.touched">
+                        <span *ngIf="titulo.errors?.required">Título é obrigatório</span>
+                        <span *ngIf="titulo.errors?.minlength">Título deve ter no mínimo 3 caracteres</span>
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Observações -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Observações *</mat-label>
+                    <!-- ← REMOVA name="observacoes" -->
+                    <textarea matInput [(ngModel)]="chamado.observacoes" [formControl]="observacoes" rows="4"
+                        required></textarea>
+                    <mat-icon matSuffix>description</mat-icon>
+                    <mat-error *ngIf="observacoes.invalid && observacoes.touched">
+                        <span *ngIf="observacoes.errors?.required">Observações são obrigatórias</span>
+                        <span *ngIf="observacoes.errors?.minlength">Observações devem ter no mínimo 10 caracteres</span>
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Cliente -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Cliente *</mat-label>
+                    <!-- ← REMOVA name="cliente" -->
+                    <mat-select [(ngModel)]="chamado.cliente" [formControl]="cliente" required>
+                        <mat-option *ngFor="let cliente of clientes" [value]="cliente.id">
+                            {{cliente.nome}} - {{cliente.cpf}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="cliente.invalid && cliente.touched">
+                        Cliente é obrigatório
+                    </mat-error>
+                </mat-form-field>
+
+                <!-- Técnico -->
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Técnico *</mat-label>
+                    <!-- ← REMOVA name="tecnico" -->
+                    <mat-select [(ngModel)]="chamado.tecnico" [formControl]="tecnico" required>
+                        <mat-option *ngFor="let tecnico of tecnicos" [value]="tecnico.id">
+                            {{tecnico.nome}} - {{tecnico.cpf}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="tecnico.invalid && tecnico.touched">
+                        Técnico é obrigatório
+                    </mat-error>
+                </mat-form-field>
+
+                <div class="row">
+                    <!-- Prioridade -->
+                    <mat-form-field appearance="outline" class="half-width">
+                        <mat-label>Prioridade *</mat-label>
+                        <!-- ← REMOVA name="prioridade" -->
+                        <mat-select [(ngModel)]="chamado.prioridade" [formControl]="prioridade" required>
+                            <mat-option [value]="Prioridade.BAIXA">Baixa</mat-option>
+                            <mat-option [value]="Prioridade.MEDIA">Média</mat-option>
+                            <mat-option [value]="Prioridade.ALTA">Alta</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="prioridade.invalid && prioridade.touched">
+                            Prioridade é obrigatória
+                        </mat-error>
+                    </mat-form-field>
+
+                    <!-- Status -->
+                    <mat-form-field appearance="outline" class="half-width">
+                        <mat-label>Status *</mat-label>
+                        <!-- ← REMOVA name="status" -->
+                        <mat-select [(ngModel)]="chamado.status" [formControl]="status" required>
+                            <mat-option [value]="Status.ABERTO">Aberto</mat-option>
+                            <mat-option [value]="Status.ANDAMENTO">Em Andamento</mat-option>
+                            <mat-option [value]="Status.ENCERRADO">Encerrado</mat-option>
+                        </mat-select>
+                        <mat-error *ngIf="status.invalid && status.touched">
+                            Status é obrigatório
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <!-- ← MOVER BOTÕES PARA DENTRO DO FORM -->
+                <mat-card-actions class="button-group">
+                    <button mat-stroked-button color="warn" type="button" (click)="onCancel()">
+                        Cancelar
+                    </button>
+                    <button mat-raised-button color="primary" type="submit" [disabled]="!validaCampos() || isLoading">
+                        <mat-icon>add</mat-icon>
+                        {{ isLoading ? 'Criando...' : 'Criar Chamado' }}
+                    </button>
+                </mat-card-actions>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>

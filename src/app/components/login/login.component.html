@@ -1,0 +1,32 @@
+<div class="login-container">
+    <div class="login-card">
+        <img src="/assets/Simbolo-Uni-Padrao.png" alt="Logo" class="logo" />
+        <h1 class="title">Help Desk</h1>
+        <p class="subtitle">Estágio Supervisionado 2</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>E-mail</mat-label>
+                <input matInput type="email" placeholder="admin@unicatolica.com.br" formControlName="email" />
+                <mat-icon class="custom-icon-color" matPrefix>alternate_email</mat-icon>
+                <mat-error *ngIf="loginForm.get('email')?.invalid">
+                    E-mail inválido
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Senha</mat-label>
+                <input matInput [type]="hidePassword ? 'password' : 'text'" placeholder="************"
+                    formControlName="password" />
+                <mat-icon class="custom-icon-color" matPrefix>lock</mat-icon>
+                <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+                    <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                </button>
+            </mat-form-field>
+
+            <button mat-flat-button color="primary" class="login-btn" type="submit">
+                Login <mat-icon class="arrow_icon">arrow_outward</mat-icon>
+            </button>
+        </form>
+    </div>
+</div>

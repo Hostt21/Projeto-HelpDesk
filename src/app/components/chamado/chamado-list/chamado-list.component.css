@@ -1,0 +1,76 @@
+.container {
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filter-container {
+  margin-bottom: 20px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.table-container {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.mat-column-acoes {
+  width: 80px;
+  text-align: center;
+}
+
+.mat-column-id {
+  width: 80px;
+}
+
+.mat-column-dataAbertura {
+  width: 120px;
+}
+
+.mat-column-prioridade,
+.mat-column-status {
+  width: 120px;
+}
+
+/* Estilos para Prioridade */
+.prioridade-baixa {
+  color: #4caf50;
+  font-weight: bold;
+}
+
+.prioridade-media {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+.prioridade-alta {
+  color: #f44336;
+  font-weight: bold;
+}
+
+/* Estilos para Status */
+.status-aberto {
+  color: #f44336;
+  font-weight: bold;
+}
+
+.status-andamento {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+.status-encerrado {
+  color: #4caf50;
+  font-weight: bold;
+}
